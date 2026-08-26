@@ -1,0 +1,15 @@
+# Credenciales reales de la base de datos: NUNCA subir.
+config/database.php
+
+# Archivos subidos por los usuarios
+uploads/*
+!uploads/.gitkeep
+
+# Sistema / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.tmp

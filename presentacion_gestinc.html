@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GestInc — Presentación</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root{
+  --txt:#1e293b; --muted:#64748b; --line:#e2e8f0; --card:#ffffff;
+}
+html,body{ height:100%; }
+body{
+  font-family:'Segoe UI', system-ui, sans-serif;
+  color:var(--txt);
+  overflow:hidden;
+  background:linear-gradient(135deg,#dbeafe,#fae8ff,#dcfce7,#fef9c3,#ffe4e6);
+  background-size:400% 400%;
+  animation:fondo 20s ease infinite;
+}
+@keyframes fondo{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* ===== Estructura ===== */
+.deck{ position:relative; width:100vw; height:100vh; }
+.slide{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:6vh 9vw;
+  opacity:0; visibility:hidden;
+  transform:translateY(30px) scale(0.98);
+  transition:opacity .5s ease, transform .5s ease;
+  overflow-y:auto;
+  --acc:#3b82f6; --acc2:#2563eb;
+}
+.slide.activa{ opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+/* colores por sección */
+.c1{--acc:#3b82f6;--acc2:#2563eb;} .c2{--acc:#a855f7;--acc2:#7c3aed;}
+.c3{--acc:#14b8a6;--acc2:#0d9488;} .c4{--acc:#fb923c;--acc2:#f97316;}
+.c5{--acc:#ec4899;--acc2:#db2777;} .c6{--acc:#f43f5e;--acc2:#e11d48;}
+.c7{--acc:#f59e0b;--acc2:#d97706;} .c8{--acc:#22c55e;--acc2:#16a34a;}
+
+/* ===== Texto ===== */
+h1{ font-size:3.2rem; font-weight:800; letter-spacing:-1px; }
+h2{ font-size:2.3rem; font-weight:800; margin-bottom:28px; color:#0f172a; display:flex; align-items:center; gap:14px; }
+h2 .num{
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#fff; font-size:1.3rem; width:50px; height:50px;
+  border-radius:16px; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; box-shadow:0 10px 22px color-mix(in srgb, var(--acc) 45%, transparent);
+}
+ul{ list-style:none; }
+li{
+  font-size:1.35rem; line-height:1.5; margin-bottom:16px;
+  padding-left:36px; position:relative; color:#334155;
+  opacity:0; transform:translateY(14px); animation:subir .5s ease forwards;
+}
+li::before{
+  content:"✦"; position:absolute; left:0; top:1px; color:var(--acc); font-weight:bold;
+}
+@keyframes subir{ to{ opacity:1; transform:translateY(0);} }
+.sub{ color:var(--muted); font-size:1.1rem; }
+.cita{
+  margin-top:26px; padding:18px 24px; border-left:5px solid var(--acc);
+  background:color-mix(in srgb, var(--acc) 10%, #fff);
+  border-radius:0 14px 14px 0; font-style:italic; font-size:1.3rem; color:#334155;
+}
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:26px 44px; }
+.bloque{ background:var(--card); border-radius:18px; padding:24px 26px; box-shadow:0 12px 30px rgba(100,116,139,.18); }
+.bloque h3{ color:var(--acc); font-size:1.25rem; margin-bottom:14px; }
+
+/* ===== Portada ===== */
+.portada{ align-items:center; text-align:center; }
+.logo{ font-size:6.2rem; font-weight:900; letter-spacing:-3px; line-height:1;
+  background:linear-gradient(135deg,#3b82f6,#a855f7,#ec4899); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.logo .dot{ -webkit-text-fill-color:#f43f5e; }
+.portada .lema{ font-size:1.6rem; color:#0f172a; margin-top:6px; font-weight:600; }
+.ficha{
+  margin-top:36px; background:rgba(255,255,255,.85); border:1px solid var(--line);
+  border-radius:20px; padding:26px 42px; display:inline-block; text-align:left;
+  box-shadow:0 22px 50px rgba(100,116,139,.25); backdrop-filter:blur(4px);
+}
+.ficha p{ font-size:1.2rem; margin:9px 0; color:#334155; }
+.ficha b{ color:#0f172a; }
+.ficha .lbl{ color:#7c3aed; font-weight:700; display:inline-block; min-width:140px; }
+
+/* ===== Índice colorido ===== */
+.indice{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:6px; }
+.idx-card{
+  border-radius:18px; padding:24px 16px; cursor:pointer; text-align:center; transition:.25s;
+  color:#fff; box-shadow:0 12px 26px rgba(0,0,0,.15);
+}
+.idx-card:hover{ transform:translateY(-8px) scale(1.03); box-shadow:0 22px 40px rgba(0,0,0,.25); }
+.idx-card .ico{ font-size:2.5rem; display:block; margin-bottom:8px; }
+.idx-card .ti{ font-weight:700; font-size:1.05rem; }
+.idx-card .nn{ font-size:.85rem; font-weight:700; opacity:.85; }
+.b1{background:linear-gradient(135deg,#3b82f6,#2563eb);} .b2{background:linear-gradient(135deg,#a855f7,#7c3aed);}
+.b3{background:linear-gradient(135deg,#14b8a6,#0d9488);} .b4{background:linear-gradient(135deg,#fb923c,#f97316);}
+.b5{background:linear-gradient(135deg,#ec4899,#db2777);} .b6{background:linear-gradient(135deg,#f43f5e,#e11d48);}
+.b7{background:linear-gradient(135deg,#f59e0b,#d97706);} .b8{background:linear-gradient(135deg,#22c55e,#16a34a);}
+
+/* ===== Demo ===== */
+.demo{ align-items:center; text-align:center; }
+.demo .icono{ font-size:6rem; animation:lat 2s ease-in-out infinite; }
+@keyframes lat{ 0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-16px) rotate(4deg);} }
+.btn-app{
+  margin-top:32px; display:inline-block; background:linear-gradient(135deg,#f43f5e,#e11d48);
+  color:#fff; text-decoration:none; padding:18px 40px; border-radius:16px;
+  font-size:1.35rem; font-weight:700; box-shadow:0 16px 36px rgba(244,63,94,.45); transition:.25s;
+}
+.btn-app:hover{ transform:translateY(-4px) scale(1.04); box-shadow:0 22px 46px rgba(244,63,94,.6); }
+
+/* ===== Cifras animadas ===== */
+.cifras{ align-items:center; text-align:center; }
+.nums{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:18px; width:100%; max-width:1000px; }
+.num-card{ border-radius:22px; padding:34px 18px; color:#fff; box-shadow:0 16px 34px rgba(0,0,0,.18); }
+.num-card .big{ font-size:4rem; font-weight:900; line-height:1; }
+.num-card .cap{ margin-top:10px; font-size:1.05rem; font-weight:600; opacity:.95; }
+@media(max-width:768px){ .nums{grid-template-columns:repeat(2,1fr);} .num-card .big{font-size:2.8rem;} }
+
+/* ===== Diagrama BD interactivo ===== */
+.diag-wrap{ display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+.diag-svg{ flex:1; min-width:460px; max-width:600px; background:#fff; border-radius:18px; padding:14px; box-shadow:0 12px 30px rgba(100,116,139,.18); }
+.diag-txt{ flex:1; min-width:300px; }
+.tabla-card-bg{ fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; transition:.2s; }
+.tabla-clic{ cursor:pointer; }
+.tabla-clic:hover .tabla-card-bg{ stroke:#3b82f6; stroke-width:2.5; }
+.t-usu{ fill:#3b82f6; } .t-inc{ fill:#f97316; } .t-com{ fill:#a855f7; }
+.tabla-title{ fill:#fff; font-family:'Segoe UI',sans-serif; font-weight:bold; font-size:17px; text-anchor:middle; }
+.tabla-row{ fill:#475569; font-family:'Segoe UI',sans-serif; font-size:12.5px; }
+.tabla-row.pk{ fill:#d97706; font-weight:bold; }
+.tabla-row.fk{ fill:#2563eb; }
+.rel-line{ fill:none; stroke:#94a3b8; stroke-width:2; stroke-dasharray:5 4; opacity:.7; }
+.rel-label{ fill:#64748b; font-size:10.5px; font-family:'Segoe UI',sans-serif; font-style:italic; }
+.flow-dot{ fill:#3b82f6; filter:drop-shadow(0 0 5px #3b82f6); }
+.flow-dot.green{ fill:#10b981; filter:drop-shadow(0 0 5px #10b981); }
+.flow-dot.orange{ fill:#f59e0b; filter:drop-shadow(0 0 5px #f59e0b); }
+.flow-dot.red{ fill:#ef4444; filter:drop-shadow(0 0 5px #ef4444); }
+.leyenda{ display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; font-size:.85rem; color:var(--muted); }
+.leyenda-item{ display:flex; align-items:center; gap:7px; }
+.leyenda-dot{ width:11px; height:11px; border-radius:50%; box-shadow:0 0 8px currentColor; }
+.panel-tabla{
+  background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px;
+  min-height:270px; box-shadow:0 12px 30px rgba(100,116,139,.18);
+}
+.panel-tabla h3{ color:#f97316; font-size:1.35rem; margin-bottom:12px; }
+.panel-tabla li{ font-size:1.05rem; margin-bottom:9px; padding-left:26px; animation:none; opacity:1; transform:none; }
+.panel-tabla li::before{ content:"•"; color:#f97316; }
+.hint-clic{ color:var(--muted); font-style:italic; font-size:1rem; }
+.campo-pk{ color:#d97706; font-weight:700; }
+.campo-fk{ color:#2563eb; font-weight:700; }
+
+/* ===== Controles ===== */
+.barra{ position:fixed; bottom:0; left:0; height:6px; background:linear-gradient(90deg,#3b82f6,#a855f7,#ec4899); transition:width .4s ease; z-index:50; }
+.contador{ position:fixed; bottom:16px; right:24px; color:#475569; font-size:.95rem; z-index:50; background:rgba(255,255,255,.8); padding:6px 14px; border-radius:20px; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+.nav-btn{
+  position:fixed; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,.85); color:#3b82f6; border:1px solid var(--line);
+  width:52px; height:52px; border-radius:50%; font-size:1.6rem; cursor:pointer; z-index:50; transition:.2s;
+  box-shadow:0 6px 16px rgba(0,0,0,.12);
+}
+.nav-btn:hover{ background:#3b82f6; color:#fff; }
+#prev{ left:18px; } #next{ right:18px; }
+.btn-home{
+  position:fixed; top:18px; left:18px; z-index:50; cursor:pointer;
+  background:rgba(255,255,255,.85); border:1px solid var(--line); color:#7c3aed; font-weight:600;
+  padding:9px 16px; border-radius:12px; font-size:.95rem; transition:.2s; box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.btn-home:hover{ background:#7c3aed; color:#fff; }
+.pista{ position:fixed; bottom:16px; left:24px; color:#64748b; font-size:.85rem; z-index:50; }
+@media(max-width:768px){
+  h1{font-size:2.2rem;} h2{font-size:1.6rem;} li{font-size:1.05rem;}
+  .logo{font-size:3.6rem;} .grid2{grid-template-columns:1fr;}
+  .deck{ height:100dvh; }
+  .slide{ padding:4vh 6vw 96px; justify-content:flex-start; height:100dvh; -webkit-overflow-scrolling:touch; }
+  .diag-svg{min-width:0;} .indice{grid-template-columns:repeat(2,1fr);}
+  .nav-btn{ width:44px; height:44px; font-size:1.3rem; }
+  .pista{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 0. PORTADA -->
+  <section class="slide portada">
+    <div class="logo">GestInc<span class="dot">.</span></div>
+    <div class="lema">Sistema de Gestión de Incidencias</div>
+    <div class="ficha">
+      <p><span class="lbl">Proyecto:</span> <b>GestInc</b> · Proyecto Fin de Ciclo</p>
+      <p><span class="lbl">Alumna:</span> <b>Magdalena Cerrajero Díaz</b></p>
+      <p><span class="lbl">Tutor:</span> <b>Alberto Pastor Muñoz</b></p>
+      <p><span class="lbl">Ciclo:</span> <b>FP Superior · DAW (Desarrollo de Aplicaciones Web)</b></p>
+      <p><span class="lbl">Fecha:</span> <b>16 de junio de 2026</b></p>
+    </div>
+  </section>
+
+  <!-- 1. ÍNDICE INTERACTIVO -->
+  <section class="slide">
+    <h2>Índice</h2>
+    <p class="sub" style="margin-bottom:24px;">Haz clic en cualquier sección para ir a ella 👇</p>
+    <div class="indice">
+      <div class="idx-card b1" onclick="irA(2)"><span class="ico">📝</span><span class="nn">01</span><div class="ti">Resumen</div></div>
+      <div class="idx-card b2" onclick="irA(4)"><span class="ico">🎯</span><span class="nn">02</span><div class="ti">Objetivos</div></div>
+      <div class="idx-card b3" onclick="irA(5)"><span class="ico">🧰</span><span class="nn">03</span><div class="ti">Tecnologías</div></div>
+      <div class="idx-card b4" onclick="irA(6)"><span class="ico">🗂️</span><span class="nn">04</span><div class="ti">Arquitectura y BD</div></div>
+      <div class="idx-card b5" onclick="irA(7)"><span class="ico">⚙️</span><span class="nn">05</span><div class="ti">Desarrollo</div></div>
+      <div class="idx-card b6" onclick="irA(8)"><span class="ico">🎬</span><span class="nn">06</span><div class="ti">Demo en directo</div></div>
+      <div class="idx-card b7" onclick="irA(9)"><span class="ico">🛠️</span><span class="nn">07</span><div class="ti">Problemas</div></div>
+      <div class="idx-card b8" onclick="irA(10)"><span class="ico">🏁</span><span class="nn">08</span><div class="ti">Conclusiones</div></div>
+    </div>
+  </section>
+
+  <!-- 2. RESUMEN -->
+  <section class="slide c1">
+    <h2><span class="num">1</span> Resumen</h2>
+    <ul>
+      <li>GestInc es una aplicación web desarrollada para gestionar incidencias técnicas de forma <b>organizada, segura y eficiente</b>.</li>
+      <li>Permite registrar incidencias, asignar técnicos y planificar tareas mediante un <b>cuadrante horario</b>.</li>
+      <li>Realiza un <b>seguimiento completo</b> del estado de cada incidencia hasta su resolución.</li>
+      <li>Incorpora <b>control de acceso por roles</b> (usuario, técnico y administrador).</li>
+      <li>Incluye un <b>dashboard interactivo</b> con estadísticas en tiempo real y una interfaz responsive.</li>
+    </ul>
+    <div class="cita">"Centralizar, organizar y resolver incidencias de forma eficiente en un único sistema."</div>
+  </section>
+
+  <!-- 2b. CIFRAS ANIMADAS -->
+  <section class="slide cifras">
+    <h2 style="justify-content:center;">GestInc en cifras</h2>
+    <div class="nums">
+      <div class="num-card b1"><div class="big" data-final="60">0</div><div class="cap">incidencias gestionadas</div></div>
+      <div class="num-card b4"><div class="big" data-final="24">0</div><div class="cap">tipos de avería</div></div>
+      <div class="num-card b2"><div class="big" data-final="3">0</div><div class="cap">roles de usuario</div></div>
+      <div class="num-card b8"><div class="big" data-final="100" data-suf="%">0</div><div class="cap">en la nube</div></div>
+    </div>
+  </section>
+
+  <!-- 3. OBJETIVOS -->
+  <section class="slide c2">
+    <h2><span class="num">2</span> Objetivos</h2>
+    <div class="grid2">
+      <div class="bloque">
+        <h3>🎯 Objetivo general</h3>
+        <ul><li>Desarrollar una aplicación web funcional y segura para la gestión de incidencias.</li></ul>
+      </div>
+      <div class="bloque">
+        <h3>📌 Objetivos específicos</h3>
+        <ul>
+          <li>Implementar autenticación de usuarios.</li>
+          <li>Establecer control de acceso por roles.</li>
+          <li>Permitir la creación y gestión de incidencias.</li>
+          <li>Asignar técnicos y planificar tareas.</li>
+          <li>Diseñar un dashboard con estadísticas.</li>
+          <li>Adaptar la app a móviles y desplegarla en un entorno real.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TECNOLOGÍAS -->
+  <section class="slide c3">
+    <h2><span class="num">3</span> Tecnologías utilizadas</h2>
+    <div class="grid2">
+      <div class="bloque">
+        <h3>🎨 Frontend</h3>
+        <ul>
+          <li>HTML5</li>
+          <li>CSS3 (responsive con media queries)</li>
+          <li>JavaScript</li>
+          <li>FullCalendar (cuadrante de técnicos)</li>
+        </ul>
+      </div>
+      <div class="bloque">
+        <h3>⚙️ Backend y base de datos</h3>
+        <ul>
+          <li>PHP (lógica del sistema)</li>
+          <li>MySQL (base de datos relacional)</li>
+          <li>Sesiones PHP (autenticación)</li>
+        </ul>
+        <h3 style="margin-top:22px;">☁️ Despliegue</h3>
+        <ul>
+          <li>Hosting externo (InfinityFree)</li>
+          <li>Configuración de rutas y permisos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ARQUITECTURA Y BD (interactiva) -->
+  <section class="slide c4">
+    <h2><span class="num">4</span> Arquitectura y base de datos</h2>
+    <div class="diag-wrap">
+      <div class="diag-svg">
+        <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <defs>
+            <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <path id="rA" d="M 400,165 C 400,235 190,245 190,300" class="rel-line" marker-end="url(#ah)"/>
+          <text x="205" y="230" class="rel-label">crea (id_usuario)</text>
+          <path id="rB" d="M 470,165 C 470,245 275,255 275,300" class="rel-line" marker-end="url(#ah)"/>
+          <text x="320" y="262" class="rel-label">atiende (id_tecnico)</text>
+          <path id="rC" d="M 530,165 C 530,235 700,245 700,300" class="rel-line" marker-end="url(#ah)"/>
+          <text x="545" y="230" class="rel-label">escribe (id_usuario)</text>
+          <path id="rD" d="M 330,370 C 450,370 500,370 575,370" class="rel-line" marker-end="url(#ah)"/>
+          <text x="370" y="360" class="rel-label">tiene comentarios</text>
+
+          <circle r="5" class="flow-dot"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#rA"/></animateMotion></circle>
+          <circle r="5" class="flow-dot green"><animateMotion dur="3.5s" repeatCount="indefinite" begin="0.6s"><mpath href="#rB"/></animateMotion></circle>
+          <circle r="5" class="flow-dot orange"><animateMotion dur="4s" repeatCount="indefinite" begin="1.2s"><mpath href="#rC"/></animateMotion></circle>
+          <circle r="5" class="flow-dot red"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.8s"><mpath href="#rD"/></animateMotion></circle>
+
+          <g class="tabla-clic" transform="translate(340, 25)" onclick="verTabla('usuarios')">
+            <rect width="220" height="140" rx="10" class="tabla-card-bg"/>
+            <path d="M 0,10 Q 0,0 10,0 L 210,0 Q 220,0 220,10 L 220,38 L 0,38 Z" class="t-usu"/>
+            <text x="110" y="25" class="tabla-title">👤 usuarios</text>
+            <text x="15" y="60" class="tabla-row pk">🔑 id (PK)</text>
+            <text x="15" y="80" class="tabla-row">nombre · email</text>
+            <text x="15" y="100" class="tabla-row">rol</text>
+            <text x="15" y="120" class="tabla-row">password</text>
+          </g>
+          <g class="tabla-clic" transform="translate(70, 300)" onclick="verTabla('incidencias')">
+            <rect width="260" height="155" rx="10" class="tabla-card-bg"/>
+            <path d="M 0,10 Q 0,0 10,0 L 250,0 Q 260,0 260,10 L 260,38 L 0,38 Z" class="t-inc"/>
+            <text x="130" y="25" class="tabla-title">📋 incidencias</text>
+            <text x="15" y="60" class="tabla-row pk">🔑 id (PK)</text>
+            <text x="15" y="80" class="tabla-row">titulo · descripcion</text>
+            <text x="15" y="100" class="tabla-row">estado · prioridad</text>
+            <text x="15" y="120" class="tabla-row fk">🔗 id_usuario (FK)</text>
+            <text x="15" y="140" class="tabla-row fk">🔗 id_tecnico (FK)</text>
+          </g>
+          <g class="tabla-clic" transform="translate(575, 300)" onclick="verTabla('comentarios')">
+            <rect width="240" height="135" rx="10" class="tabla-card-bg"/>
+            <path d="M 0,10 Q 0,0 10,0 L 230,0 Q 240,0 240,10 L 240,38 L 0,38 Z" class="t-com"/>
+            <text x="120" y="25" class="tabla-title">💬 comentarios</text>
+            <text x="15" y="60" class="tabla-row pk">🔑 id (PK)</text>
+            <text x="15" y="80" class="tabla-row">texto · fecha</text>
+            <text x="15" y="100" class="tabla-row fk">🔗 id_incidencia (FK)</text>
+            <text x="15" y="120" class="tabla-row fk">🔗 id_usuario (FK)</text>
+          </g>
+        </svg>
+        <div class="leyenda">
+          <div class="leyenda-item"><span class="leyenda-dot" style="background:#3b82f6;color:#3b82f6;"></span> Creador</div>
+          <div class="leyenda-item"><span class="leyenda-dot" style="background:#10b981;color:#10b981;"></span> Técnico</div>
+          <div class="leyenda-item"><span class="leyenda-dot" style="background:#f59e0b;color:#f59e0b;"></span> Autor comentario</div>
+          <div class="leyenda-item"><span class="leyenda-dot" style="background:#ef4444;color:#ef4444;"></span> Incidencia ↔ comentarios</div>
+        </div>
+      </div>
+      <div class="diag-txt">
+        <div class="panel-tabla" id="panelTabla">
+          <h3 style="color:#fb923c;">Arquitectura cliente-servidor</h3>
+          <ul>
+            <li>El navegador pide, <b>PHP</b> procesa y consulta la BD.</li>
+            <li>Acceso a datos con <b>PDO y consultas preparadas</b> (anti inyección SQL).</li>
+            <li>Base de datos relacional con <b>3 tablas</b> enlazadas por claves foráneas.</li>
+          </ul>
+          <p class="hint-clic">👉 Haz clic en una tabla del diagrama para ver sus campos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DESARROLLO -->
+  <section class="slide c5">
+    <h2><span class="num">5</span> Desarrollo</h2>
+    <div class="grid2">
+      <div class="bloque">
+        <ul>
+          <li>🔐 <b>Autenticación y sesiones:</b> registro, login, logout y recuperación de contraseña.</li>
+          <li>👥 <b>Control de acceso por roles:</b> cada rol ve solo lo que le corresponde.</li>
+          <li>📋 <b>Gestión de incidencias (CRUD):</b> crear, ver, editar, cambiar estado y eliminar.</li>
+        </ul>
+      </div>
+      <div class="bloque">
+        <ul>
+          <li>✅ <b>Alta de técnicos con aprobación</b> del administrador (dominio @gestinc.com).</li>
+          <li>📅 <b>Cuadrante</b> con FullCalendar y arrastrar y soltar que guarda en la BD.</li>
+          <li>💬 <b>Comentarios</b> y 📷 <b>fotos</b> en cada incidencia.</li>
+          <li>📊 <b>Dashboard</b> con estadísticas en tiempo real.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DEMO -->
+  <section class="slide demo c6">
+    <div class="icono">🎬</div>
+    <h1 style="margin-top:10px; color:#e11d48;">Demo en directo</h1>
+    <p class="sub" style="font-size:1.4rem; margin-top:14px;">¡Vamos a verlo funcionando!</p>
+    <a class="btn-app" href="https://gestinc.page.gd/gestinc_web/login.php" target="_blank">Abrir la aplicación →</a>
+    <p class="sub" style="margin-top:24px;">Login · Dashboard · Incidencias · Asignar técnico · Cuadrante · Aprobar técnico</p>
+  </section>
+
+  <!-- 8. PROBLEMAS -->
+  <section class="slide c7">
+    <h2><span class="num">7</span> Problemas encontrados</h2>
+    <ul>
+      <li><b>Control de acceso:</b> se podía entrar a páginas internas escribiendo la URL directamente, saltándose el login → se añadió verificación de sesión (auth.php) en todas las páginas protegidas.</li>
+      <li><b>Aprobación de técnicos:</b> evitar que entren directos → los registros @gestinc.com quedan pendientes hasta que el administrador los aprueba.</li>
+      <li><b>Cuadrante (drag &amp; drop):</b> que el cambio se guardara en la BD → comunicación con el servidor mediante AJAX.</li>
+      <li><b>Gestión de imágenes:</b> subida segura → validación del tipo y tamaño y guardado en la carpeta de subidas.</li>
+    </ul>
+  </section>
+
+  <!-- 9. CONCLUSIONES -->
+  <section class="slide c8">
+    <h2><span class="num">8</span> Conclusiones</h2>
+    <ul>
+      <li>GestInc cumple su objetivo: una aplicación web <b>funcional, segura y completa</b> de principio a fin.</li>
+      <li>He aprendido a integrar <b>PHP, MySQL y una interfaz web</b> y a desplegarlo en un <b>entorno real</b>.</li>
+      <li>El sistema de <b>roles y permisos</b> garantiza que cada usuario acceda solo a lo suyo.</li>
+      <li><b>Mejoras futuras:</b> notificaciones por correo y recuperación de contraseña mediante enlace al email cuando se use en un entorno real con correos verificados.</li>
+    </ul>
+    <div class="cita">¡Gracias por vuestra atención! 🎉 ¿Tenéis alguna pregunta?</div>
+  </section>
+
+</div>
+
+<div class="btn-home" id="home">🏠 Índice</div>
+<button class="nav-btn" id="prev">‹</button>
+<button class="nav-btn" id="next">›</button>
+<div class="barra" id="barra"></div>
+<div class="contador" id="contador"></div>
+<div class="pista">← → navegar · 🏠 índice · F11 pantalla completa</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let i = 0;
+
+const tablasBD = {
+  usuarios: {
+    titulo:'👤 usuarios',
+    desc:'Datos de acceso y perfil de todas las personas del sistema.',
+    campos:[
+      ['id','identificador único','pk'],
+      ['nombre','nombre completo',''],
+      ['email','correo (único)',''],
+      ['rol','usuario / técnico / administrador / pendiente_tecnico',''],
+      ['password','contraseña cifrada (bcrypt)','']
+    ]
+  },
+  incidencias: {
+    titulo:'📋 incidencias',
+    desc:'Cada fila es un ticket o avería reportada.',
+    campos:[
+      ['id','identificador único','pk'],
+      ['titulo / descripcion','detalles del problema',''],
+      ['estado','abierta / en progreso / cerrada',''],
+      ['prioridad','baja / media / alta',''],
+      ['fecha_creacion / programada / cierre','fechas clave',''],
+      ['archivo','foto adjunta',''],
+      ['ticket','número visible al usuario',''],
+      ['id_usuario','quién la creó','fk'],
+      ['id_tecnico','quién la atiende','fk']
+    ]
+  },
+  comentarios: {
+    titulo:'💬 comentarios',
+    desc:'Mensajes asociados a cada incidencia (usuario ↔ técnico).',
+    campos:[
+      ['id','identificador único','pk'],
+      ['texto','contenido del comentario',''],
+      ['fecha','momento de creación',''],
+      ['id_incidencia','sobre qué incidencia','fk'],
+      ['id_usuario','quién lo escribió','fk']
+    ]
+  }
+};
+
+function verTabla(clave){
+  const t = tablasBD[clave];
+  let html = '<h3>'+t.titulo+'</h3><p class="hint-clic" style="margin-bottom:12px;">'+t.desc+'</p><ul>';
+  t.campos.forEach(c=>{
+    let cls = c[2]==='pk' ? 'campo-pk' : (c[2]==='fk' ? 'campo-fk' : '');
+    let marca = c[2]==='pk' ? '🔑 ' : (c[2]==='fk' ? '🔗 ' : '');
+    html += '<li><span class="'+cls+'">'+marca+c[0]+'</span> — '+c[1]+'</li>';
+  });
+  html += '</ul>';
+  document.getElementById('panelTabla').innerHTML = html;
+}
+
+function animarCifras(slide){
+  slide.querySelectorAll('.big').forEach(el=>{
+    const final = parseInt(el.dataset.final,10);
+    const suf = el.dataset.suf || '';
+    const paso = Math.max(1, Math.round(final/40));
+    let n = 0;
+    el.textContent = '0'+suf;
+    clearInterval(el._t);
+    el._t = setInterval(()=>{
+      n += paso;
+      if(n>=final){ n=final; clearInterval(el._t); }
+      el.textContent = n+suf;
+    }, 30);
+  });
+}
+
+function mostrar(n){
+  i = Math.max(0, Math.min(slides.length-1, n));
+  slides.forEach((s,idx)=> s.classList.toggle('activa', idx===i));
+  document.getElementById('barra').style.width = ((i+1)/slides.length*100) + '%';
+  document.getElementById('contador').textContent = (i+1) + ' / ' + slides.length;
+  if(slides[i].classList.contains('cifras')) animarCifras(slides[i]);
+  slides[i].querySelectorAll('li').forEach((li,k)=>{
+    if(li.closest('.panel-tabla')) return;
+    li.style.animation='none'; void li.offsetWidth;
+    li.style.animation='subir .5s ease forwards';
+    li.style.animationDelay=(k*0.08)+'s';
+  });
+}
+function irA(n){ mostrar(n); }
+function siguiente(){ mostrar(i+1); }
+function anterior(){ mostrar(i-1); }
+
+document.getElementById('next').onclick = siguiente;
+document.getElementById('prev').onclick = anterior;
+document.getElementById('home').onclick = ()=>mostrar(1);
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' || e.key===' ' || e.key==='PageDown'){ e.preventDefault(); siguiente(); }
+  if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); anterior(); }
+  if(e.key==='Home'){ mostrar(0); }
+  if(e.key==='End'){ mostrar(slides.length-1); }
+});
+
+/* Deslizar el dedo (swipe) para pasar diapositivas en móvil */
+let tx=0, ty=0;
+document.addEventListener('touchstart', e=>{
+  tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY;
+}, {passive:true});
+document.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)){
+    if(dx < 0) siguiente(); else anterior();
+  }
+}, {passive:true});
+
+mostrar(0);
+</script>
+
+</body>
+</html>
